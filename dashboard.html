@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Your Books</h2>
+
+{% for book in page_obj %}
+<div class="card p-2 mb-2">
+    <h4>{{ book.title }}</h4>
+    <p>{{ book.author }}</p>
+    <a href="{% url 'edit_book' book.id %}">Edit</a> |
+    <a href="{% url 'delete_book' book.id %}">Delete</a>
+</div>
+{% empty %}
+<p>No books yet.</p>
+{% endfor %}
+
+<div>
+{% if page_obj.has_previous %}
+<a href="?page={{ page_obj.previous_page_number }}">Prev</a>
+{% endif %}
+
+Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+
+{% if page_obj.has_next %}
+<a href="?page={{ page_obj.next_page_number }}">Next</a>
+{% endif %}
+</div>
+
+{% endblock %}
